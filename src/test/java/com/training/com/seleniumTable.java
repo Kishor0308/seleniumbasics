@@ -1,0 +1,44 @@
+package com.training.com;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class seleniumTable {
+	
+	static WebDriver driver;
+	
+	public static void main(String[] args) {
+				
+				WebDriverManager.chromedriver().setup();
+				 driver = new ChromeDriver();
+				driver.get("https://www.w3schools.com/html/html_tables.asp");
+				
+				driver.manage().window().maximize();
+				
+				findtextinTable(3,3);
+				
+				
+				/*for(WebElement element: tabledata) {
+				System.out.println(element.getText());
+				if(element.getText().equalsIgnoreCase("Canada")) {
+				System.out.println("Expected value is present");
+				break;
+				}*/
+			}
+			
+				
+
+			public static void findtextinTable(int i, int j) {
+				 WebElement tabledata= driver.findElement(By.xpath("//table[@id='customers']/tbody/tr["+i+"]/td["+j+"]"));
+				 System.out.println(tabledata.getText());
+				 }
+				
+			
+			}
+
